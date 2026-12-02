@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZettCoffee Shop — Staff & Barista Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <style>
+    /* Reset & Base Setup */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body.login-body-center {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #E9EEF3;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 32px 16px;
+      color: #1E293B;
+      position: relative;
+    }
+
+    /* Centered Container */
+    .login-center-wrapper {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Brand Header with Coffee Line-Art Emblem */
+    .brand-header-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-emblem-svg {
+      width: 110px;
+      height: 150px;
+      color: #316394;
+      display: block;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 3px 6px rgba(49, 99, 148, 0.12));
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 3.5px;
+      color: #0F1F2F;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .brand-subtitle-line {
+      width: 28px;
+      height: 2.5px;
+      background-color: #0F1F2F;
+      border-radius: 2px;
+    }
+
+    .brand-subtitle-text {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: #0F1F2F;
+      text-transform: uppercase;
+    }
+
+    /* Main Authentication Card */
+    .login-card {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 25px -4px rgba(30, 41, 59, 0.07), 0 4px 10px -2px rgba(30, 41, 59, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .login-card:hover {
+      box-shadow: 0 16px 32px -4px rgba(30, 41, 59, 0.09), 0 6px 14px -3px rgba(30, 41, 59, 0.05);
+    }
+
+    /* Form Fields */
+    .field-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .input-box-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-box-wrapper .field-icon-left {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 19px;
+      height: 19px;
+      color: #64748B;
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 46px;
+      padding-left: 44px;
+      padding-right: 44px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .field-input:focus {
+      border-color: #10457A;
+      box-shadow: 0 0 0 3px rgba(16, 69, 122, 0.12);
+    }
+
+    .field-input:focus+.field-icon-left,
+    .input-box-wrapper:focus-within .field-icon-left {
+      color: #10457A;
+    }
+
+    .field-input::placeholder {
+      color: #94A3B8;
+      font-size: 13.5px;
+    }
+
+    /* Password Eye Toggle */
+    .btn-eye-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-eye-toggle:hover {
+      color: #0F172A;
+      background-color: #F1F5F9;
+    }
+
+    .field-error-msg {
+      display: block;
+      color: #DC2626;
+      font-size: 12px;
+      margin-top: 5px;
+      min-height: 16px;
+      font-weight: 500;
+    }
+
+    /* Options Row: Remember Me & Forgot Password */
+    .form-options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: -2px;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #475569;
+      user-select: none;
+      font-weight: 500;
+    }
+
+    .remember-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #94A3B8;
+      accent-color: #0E4377;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: #334155;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .forgot-link:hover {
+      color: #0E4377;
+      text-decoration: underline;
+    }
+
+    /* Solid Navy Login Button */
+    .btn-login-submit {
+      width: 100%;
+      height: 48px;
+      background-color: #0E4377;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(14, 67, 119, 0.25);
+    }
+
+    .btn-login-submit:hover {
+      background-color: #0A355E;
+      box-shadow: 0 6px 16px rgba(10, 53, 94, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .btn-login-submit:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(10, 53, 94, 0.2);
+    }
+
+    .btn-login-submit:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Sub-card Footer Notice */
+    .auth-footer-notice {
+      margin-top: 26px;
+      text-align: center;
+      color: #64748B;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .notice-primary {
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .notice-secondary {
+      font-weight: 400;
+      color: #64748B;
+    }
+
+    /* Subtle Mobile Optimization */
+    @media screen and (max-width: 480px) {
+      body.login-body-center {
+        padding: 24px 14px;
+      }
+
+      .login-card {
+        padding: 26px 20px;
+        border-radius: 16px;
+      }
+
+      .brand-emblem-svg {
+        width: 95px;
+        height: 130px;
+      }
+
+      .brand-title {
+        font-size: 22px;
+      }
+
+      .brand-subtitle-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body class="login-body-center">
+
+  <div class="login-center-wrapper">
+
+    <!-- 1. BRAND HEADER: EMBLEM & TYPOGRAPHY -->
+    <header class="brand-header-wrap">
+      <!-- Authentic ZettCoffee Emblem Line-Art (Capsule, Sunburst, Bean in Cup, Herringbone Leaves) -->
+      <svg class="brand-emblem-svg" viewBox="0 0 160 220" fill="none" stroke="currentColor" stroke-width="3.5"
+        stroke-linecap="round" stroke-linejoin="round" aria-label="ZettCoffee Emblem Logo">
+        <!-- Outer Stadium Capsule -->
+        <path d="M32,56 A48,48 0 0,1 128,56 L128,144 A48,48 0 0,1 32,144 Z" />
+
+        <!-- Horizon Divider Lines -->
+        <line x1="32" y1="76" x2="62" y2="72" />
+        <line x1="98" y1="72" x2="128" y2="76" />
+
+        <!-- Inner Sunburst Arch (Dome) -->
+        <path d="M62,72 A18,18 0 0,1 98,72" />
+
+        <!-- 9 Sun Rays Radiating from Dome to Top Capsule Arch -->
+        <line x1="80" y1="54" x2="80" y2="8" />
+        <line x1="74" y1="55" x2="64" y2="10" />
+        <line x1="69" y1="58" x2="50" y2="17" />
+        <line x1="65" y1="63" x2="39" y2="29" />
+        <line x1="63" y1="69" x2="33" y2="44" />
+        <line x1="86" y1="55" x2="96" y2="10" />
+        <line x1="91" y1="58" x2="110" y2="17" />
+        <line x1="95" y1="63" x2="121" y2="29" />
+        <line x1="97" y1="69" x2="127" y2="44" />
+
+        <!-- Coffee Bean (Vertical inside Cup & Dome) -->
+        <path d="M80,58 C92,58 95,68 94,80 C93,92 88,100 80,100 C72,100 67,92 66,80 C65,68 68,58 80,58 Z" />
+        <path d="M80,61 C85,70 75,78 82,88 C84,91 81,95 80,97" />
+
+        <!-- Coffee Cup Body & Handle -->
+        <path d="M58,82 L58,102 C58,126 102,126 102,102 L102,82" />
+        <line x1="58" y1="82" x2="66" y2="82" />
+        <line x1="94" y1="82" x2="102" y2="82" />
+        <path d="M102,86 C115,86 115,102 102,102" />
+
+        <!-- Left Coffee Leaf with Herringbone Veins -->
+        <path d="M80,188 C48,172 38,150 38,132 C58,140 70,165 80,188 Z" />
+        <path d="M80,188 C68,168 50,148 38,132" />
+        <line x1="73" y1="176" x2="62" y2="180" />
+        <line x1="61" y1="161" x2="47" y2="163" />
+        <line x1="49" y1="146" x2="39" y2="143" />
+        <line x1="73" y1="176" x2="74" y2="166" />
+        <line x1="61" y1="161" x2="60" y2="149" />
+        <line x1="49" y1="146" x2="47" y2="137" />
+
+        <!-- Right Coffee Leaf with Herringbone Veins -->
+        <path d="M80,188 C112,172 122,150 122,132 C102,140 90,165 80,188 Z" />
+        <path d="M80,188 C92,168 110,148 122,132" />
+        <line x1="87" y1="176" x2="98" y2="180" />
+        <line x1="99" y1="161" x2="113" y2="163" />
+        <line x1="111" y1="146" x2="121" y2="143" />
+        <line x1="87" y1="176" x2="86" y2="166" />
+        <line x1="99" y1="161" x2="100" y2="149" />
+        <line x1="111" y1="146" x2="113" y2="137" />
+      </svg>
+
+      <!-- Brand Typography -->
+      <h1 class="brand-title">ZETTCOFFEE</h1>
+      <div class="brand-subtitle-wrap">
+        <span class="brand-subtitle-line"></span>
+        <span class="brand-subtitle-text">SHOP</span>
+        <span class="brand-subtitle-line"></span>
+      </div>
+    </header>
+
+    <!-- 2. AUTHENTICATION CARD -->
+    <main class="login-card">
+      <form id="loginForm" novalidate autocomplete="on">
+
+        <!-- Field 1: Employee ID / Username -->
+        <div class="field-group">
+          <label class="field-label" for="loginUsername">Employee ID / Username</label>
+          <div class="input-box-wrapper">
+            <svg class="field-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input type="text" id="loginUsername" class="field-input" placeholder="Enter your ID or username" required
+              autofocus autocomplete="username">
+          </div>
+          <span class="field-error-msg" id="errorUsername"></span>
+        </div>
+
+        <!-- Field 2: Password with Eye Toggle -->
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">Password</label>
+          <div class="input-box-wrapper">
+            <svg class="field-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input type="password" id="loginPassword" class="field-input" placeholder="Enter your password" required
+              autocomplete="current-password">
+            <button type="button" class="btn-eye-toggle" id="btnTogglePassword" title="Lihat / Sembunyikan Password"
+              aria-label="Toggle password visibility">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                id="eyeIcon">
+                <!-- Eye Crossed/Slash Default -->
+                <path
+                  d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            </button>
+          </div>
+          <span class="field-error-msg" id="errorPassword"></span>
+        </div>
+
+        <!-- Options: Remember Me & Forgot Password -->
+        <div class="form-options-row">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMe" checked>
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link" id="linkForgotPassword">Forgot Password?</a>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-login-submit" id="btnLoginSubmit">
+          <span id="btnLoginText">LOG IN</span>
+        </button>
+
+      </form>
+    </main>
+
+    <!-- 3. FOOTER SECURITY NOTICE -->
+    <footer class="auth-footer-notice">
+      <p class="notice-primary">adikasir</p>
+      <p class="notice-secondary">© 2026 Septiadi. All Rights Reserved</p>
+    </footer>
+
+  </div>
+
+  <!-- Shared App Core Logic -->
+  <script src="assets/js/app.js"></script>
+
+  <script>
+    // 1. Password Visibility Toggle
+    const togglePassBtn = document.getElementById("btnTogglePassword");
+    const passInput = document.getElementById("loginPassword");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    if (togglePassBtn && passInput) {
+      togglePassBtn.addEventListener("click", () => {
+        const isPassword = passInput.getAttribute("type") === "password";
+        passInput.setAttribute("type", isPassword ? "text" : "password");
+
+        if (isPassword) {
+          // Open eye icon
+          eyeIcon.innerHTML = `
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          `;
+        } else {
+          // Eye with slash icon
+          eyeIcon.innerHTML = `
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          `;
+        }
+      });
+    }
+
+    // 2. Forgot Password Helper
+    const forgotLink = document.getElementById("linkForgotPassword");
+    if (forgotLink) {
+      forgotLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (typeof showToast === "function") {
+          showToast("Silakan hubungi Administrator Cafe / Manager untuk reset password akun Anda.", "info");
+        } else {
+          alert("Silakan hubungi Administrator Cafe / Manager untuk reset password akun Anda.");
+        }
+      });
+    }
+
+    // 3. Load Remembered Username
+    const usernameInput = document.getElementById("loginUsername");
+    const rememberMeBox = document.getElementById("rememberMe");
+    try {
+      const savedUser = localStorage.getItem("zettcoffee_remember_user");
+      if (savedUser && usernameInput) {
+        usernameInput.value = savedUser;
+      }
+    } catch (e) { }
+
+    // 4. Form Submission & Authentication
+    const loginForm = document.getElementById("loginForm");
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const username = usernameInput.value.trim();
+      const password = passInput.value.trim();
+      const errUser = document.getElementById("errorUsername");
+      const errPass = document.getElementById("errorPassword");
+      const btnSubmit = document.getElementById("btnLoginSubmit");
+      const btnText = document.getElementById("btnLoginText");
+
+      errUser.textContent = "";
+      errPass.textContent = "";
+
+      if (!username) {
+        errUser.textContent = "Please enter your Employee ID / Username.";
+        usernameInput.focus();
+        return;
+      }
+      if (!password) {
+        errPass.textContent = "Please enter your password.";
+        passInput.focus();
+        return;
+      }
+
+      // Save or clear remember me preference
+      try {
+        if (rememberMeBox && rememberMeBox.checked) {
+          localStorage.setItem("zettcoffee_remember_user", username);
+        } else {
+          localStorage.removeItem("zettcoffee_remember_user");
+        }
+      } catch (e) { }
+
+      // Visual Loading state
+      btnSubmit.disabled = true;
+      btnText.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1s linear infinite; display: inline-block;">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+          <path d="M12 2a10 10 0 0 1 10 10"/>
+        </svg>
+        <span style="margin-left: 6px;">AUTHENTICATING...</span>
+      `;
+
+      // 1. Coba verifikasi ke backend API jika via server HTTP (Apache / XAMPP)
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const resp = await fetch("api/login.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+          const result = await resp.json();
+          if (result && result.success) {
+            if (typeof setCurrentUser === "function") {
+              setCurrentUser(result.user);
+            }
+            if (typeof showToast === "function") {
+              showToast(`Login berhasil sebagai ${result.user.role}!`, "success");
+            }
+            setTimeout(() => {
+              if ((result.user.role || "").toLowerCase() === "admin") {
+                window.location.href = "pages/dashboard.html";
+              } else {
+                window.location.href = "pages/kasir.html";
+              }
+            }, 500);
+            return;
+          } else if (result && result.mode === "mysql") {
+            btnSubmit.disabled = false;
+            btnText.textContent = "LOG IN";
+            errPass.textContent = result.message || "Username atau kata sandi tidak cocok.";
+            if (typeof showToast === "function") {
+              showToast(result.message || "Kredensial login tidak valid!", "error");
+            }
+            return;
+          }
+        } catch (err) {
+          // Fallback ke verifikasi lokal standalone
+        }
+      }
+
+      // 2. Standalone Verification Fallback
+      setTimeout(() => {
+        btnSubmit.disabled = false;
+        btnText.textContent = "LOG IN";
+
+        const lowerUser = username.toLowerCase();
+        if (lowerUser === "admin" && password === "admin123") {
+          const adminUser = {
+            id: 1,
+            name: "Admin Operasional",
+            username: "admin",
+            role: "Admin",
+            shift: "Manajerial & Owner"
+          };
+          if (typeof setCurrentUser === "function") setCurrentUser(adminUser);
+          if (typeof showToast === "function") showToast("Login berhasil sebagai Admin!", "success");
+          setTimeout(() => {
+            window.location.href = "pages/dashboard.html";
+          }, 450);
+        } else if ((lowerUser === "kasir" || lowerUser === "kasir1") && password === "kasir123") {
+          const cashierUser = {
+            id: 2,
+            name: "Budi Santoso",
+            username: "kasir",
+            role: "Kasir",
+            shift: "Barista (POS-01)"
+          };
+          if (typeof setCurrentUser === "function") setCurrentUser(cashierUser);
+          if (typeof showToast === "function") showToast("Login berhasil sebagai Kasir!", "success");
+          setTimeout(() => {
+            window.location.href = "pages/kasir.html";
+          }, 450);
+        } else {
+          errPass.textContent = "Invalid username or password. Please try again.";
+          if (typeof showToast === "function") {
+            showToast("Kredensial login tidak valid!", "error");
+          }
+        }
+      }, 500);
+    });
+
+    // Inject spinning keyframe animation
+    const styleEl = document.createElement("style");
+    styleEl.innerHTML = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`;
+    document.head.appendChild(styleEl);
+  </script>
+</body>
+
+</html>

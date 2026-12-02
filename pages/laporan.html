@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan & Riwayat Penjualan — POS Toko</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    try {
+      var u = JSON.parse(localStorage.getItem('POS_CURRENT_USER') || '{}');
+      var r = String(u.role || '').toLowerCase();
+      if (r && r.indexOf('admin') === -1) {
+        document.documentElement.classList.add('role-kasir');
+        window.location.replace('kasir.html');
+      } else {
+        document.documentElement.classList.add('role-admin');
+      }
+    } catch(e) {}
+  </script>
+</head>
+<body>
+  <div class="app-layout">
+    
+    <!-- FLOATING SLIM CAPSULE SIDEBAR -->
+    <aside class="app-sidebar" id="appSidebar">
+      <!-- Brand Logo -->
+      <div class="sidebar-brand">
+        <a href="dashboard.html" class="brand-icon" title="ZettCoffee Shop">
+          <span style="font-weight: 800; font-size: 16px; letter-spacing: 0.5px;">ZC</span>
+        </a>
+        <div class="sidebar-brand-title" style="display: none;">
+          <span>ZettCoffee Shop</span>
+        </div>
+        <button type="button" class="sidebar-mobile-close" title="Tutup Menu">&times;</button>
+      </div>
+
+      <!-- Theme Switcher Pill -->
+      <div class="theme-switch-pill" id="sidebarThemeToggle" title="Ganti Mode Terang / Gelap">
+        <div class="toggle-thumb">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </div>
+        <span class="theme-icon-static">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="sidebar-nav">
+        <!-- 1. Dashboard (Admin Only) -->
+        <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard Ringkasan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Dashboard</span>
+        </a>
+
+        <!-- 2. Menu / POS Kasir (Kasir & Admin) -->
+        <a href="kasir.html" class="nav-item" data-tooltip="Menu (Kasir POS)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Menu</span>
+        </a>
+
+        <!-- 3. Transaksi Baru (Pesanan Aktif - Kasir & Admin) -->
+        <a href="transaksi-baru.html" class="nav-item" data-tooltip="Transaksi Baru (Pesanan Aktif)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span class="nav-label" style="display: none;">Transaksi Baru</span>
+        </a>
+
+        <!-- 4. Riwayat Transaksi (Kasir & Admin) -->
+        <a href="riwayat-transaksi.html" class="nav-item" data-tooltip="Riwayat Transaksi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+          <span class="nav-label" style="display: none;">Riwayat Transaksi</span>
+        </a>
+
+        <!-- 6. Master Data Produk (Admin Only) -->
+        <a href="data-master.html" class="nav-item" data-tooltip="Data Master Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Master Data</span>
+        </a>
+
+        <!-- 7. Tambah Menu (Admin Only) -->
+        <a href="form.html" class="nav-item" data-tooltip="Tambah / Edit Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Tambah Menu</span>
+        </a>
+
+        <!-- 8. Laporan Penjualan (Admin Only) -->
+        <a href="laporan.html" class="nav-item active" data-tooltip="Laporan Penjualan & Laba Rugi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span class="nav-label" style="display: none;">Laporan</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Avatar -->
+      <div class="sidebar-footer">
+        <a href="../index.html" class="user-avatar-pill" title="Logout">BS</a>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="app-main">
+      
+      <!-- Top Header / Navbar -->
+      <header class="app-header">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Buka Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          
+          <div class="header-title-box">
+            <div class="header-title-row">
+              <span class="header-badge">Keuangan & Akuntansi</span>
+              <h1 class="header-title" id="reportHeaderMainTitle">Laporan Penjualan & Laba-Rugi Cafe</h1>
+            </div>
+            <p class="header-subtitle" id="reportHeaderSubtitle">Rekapitulasi transaksi kasir, pembukuan laba-rugi (P&L), dan unduh laporan PDF resmi</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-secondary btn-sm" id="btnTambahBeban" onclick="openExpenseModal()" style="display: none;" title="Catat Pengeluaran Operasional Cafe">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Catat Beban
+          </button>
+
+          <button class="btn btn-primary btn-sm" id="btnDownloadPdfPL" onclick="printProfitLossReport()" style="display: none;" title="Cetak atau Unduh PDF Laporan Laba Rugi">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Download PDF Laba-Rugi
+          </button>
+
+          <button class="btn btn-secondary btn-sm" id="btnReportPrint" onclick="window.print()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Cetak Halaman
+          </button>
+
+          <button class="btn btn-secondary btn-sm" id="btnExportReportCSV">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Unduh CSV (.csv)
+          </button>
+
+          <div class="header-user-badge" onclick="window.location.href='../index.html'">
+            <div class="header-user-avatar">BS</div>
+            <div class="header-user-info">
+              <span class="header-user-name">Budi Santoso</span>
+              <span class="header-user-role">Admin Manajerial</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sub-header Period Filter & Tab Switcher Bar -->
+      <div class="sub-header-bar" style="flex-wrap: wrap; gap: 10px;">
+        <!-- Report Mode Tab Switcher -->
+        <div class="filter-pills-group" id="reportModePills">
+          <button class="filter-pill active" id="btnTabTrx" onclick="switchReportTab('transactions')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Riwayat Transaksi Penjualan
+          </button>
+          <button class="filter-pill" id="btnTabPL" onclick="switchReportTab('profitloss')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+            Laporan Laba-Rugi (P&L)
+          </button>
+        </div>
+
+        <!-- Period Filter Pills -->
+        <div class="filter-pills-group" id="reportPeriodPills">
+          <button class="filter-pill active" data-period="all">
+            Semua Riwayat
+          </button>
+          <button class="filter-pill" data-period="today">
+            Hari Ini
+          </button>
+          <button class="filter-pill" data-period="7days">
+            7 Hari Terakhir
+          </button>
+          <button class="filter-pill" data-period="month">
+            Bulan Ini
+          </button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;" id="boxSearchInvoice">
+          <input type="text" id="reportInvoiceSearch" placeholder="Cari nomor faktur..." class="form-control" style="height: 32px; font-size: 12px; width: 180px; padding: 0 10px;">
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="content-wrapper">
+        
+        <section class="canvas-area" id="sectionTransactions">
+          
+          <!-- Summary Metrics 4 Cards -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Total Omzet Terfilter</span>
+                <div class="metric-icon-box icon-blue">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="reportTotalOmzet">Rp 0</div>
+              <div class="metric-footer">
+                <span>Nilai kotor transaksi kasir</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Volume Faktur</span>
+                <div class="metric-icon-box icon-green">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="reportTotalTrx">0 Faktur</div>
+              <div class="metric-footer">
+                <span>Total nota penjualan</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Rata-rata Keranjang (AOV)</span>
+                <div class="metric-icon-box icon-amber">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 14 14"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="reportAvgBasket">Rp 0</div>
+              <div class="metric-footer">
+                <span>Nilai rata-rata per transaksi</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Produk Terjual</span>
+                <div class="metric-icon-box icon-blue">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="reportTotalQty">0 Pcs</div>
+              <div class="metric-footer">
+                <span>Akumulasi barang keluar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report Data Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  <svg width="18" height="18" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  Tabel Rincian Faktur Penjualan
+                </h2>
+                <p class="card-subtitle">Klik 'Rincian' pada baris untuk menampilkan modal faktur dan cetak struk</p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="reportTable">
+                <thead>
+                  <tr>
+                    <th>No. Faktur</th>
+                    <th>Waktu Transaksi</th>
+                    <th>Kasir</th>
+                    <th>Jumlah Item</th>
+                    <th>Metode Pembayaran</th>
+                    <th>Total Transaksi</th>
+                    <th style="text-align: right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="reportTbody">
+                  <!-- Populated by laporan.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Footer -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 12px; color: var(--text-muted);">
+              <span id="reportCountInfo">Menampilkan 0 data faktur</span>
+              <span>Format Ekspor: <strong>UTF-8 Comma-Separated Values (.csv)</strong></span>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- SECTION 2: PROFIT & LOSS (LABA-RUGI CAFE) -->
+        <section class="canvas-area" id="sectionProfitLoss" style="display: none;">
+          
+          <!-- Financial KPI Cards -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Penjualan Bersih (Omzet)</span>
+                <div class="metric-icon-box icon-blue">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="plNetRevenue">Rp 0</div>
+              <div class="metric-footer">
+                <span>Total penjualan setelah diskon</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Harga Pokok Penjualan (HPP)</span>
+                <div class="metric-icon-box icon-amber">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="plTotalCogs">Rp 0</div>
+              <div class="metric-footer">
+                <span>Total modal bahan baku menu terjual</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Laba Kotor (Gross Profit)</span>
+                <div class="metric-icon-box icon-green">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="plGrossProfit" style="color: var(--success);">Rp 0</div>
+              <div class="metric-footer">
+                <span>Margin Kotor: <strong id="plGrossMarginPct">0.0%</strong></span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Laba Bersih Usaha (Net Profit)</span>
+                <div class="metric-icon-box icon-green">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="plNetProfit" style="color: var(--primary);">Rp 0</div>
+              <div class="metric-footer">
+                <span>Net Margin: <strong id="plNetMarginPct">0.0%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formal P&L Statement Card -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <h2 class="card-title">
+                  <svg width="18" height="18" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  Laporan Laba Rugi Komprehensif (Income Statement)
+                </h2>
+                <p class="card-subtitle">Ringkasan pendapatan omzet, harga pokok penjualan, beban operasional cafe, dan laba bersih</p>
+              </div>
+
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openExpenseModal()">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  Catat Beban Biaya
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="printProfitLossReport()">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                  Download PDF Laba-Rugi
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="pl-statement-table">
+                <thead>
+                  <tr style="background: var(--bg-surface-muted);">
+                    <th style="width: 60%; text-align: left;">Komponen Akuntansi & Keuangan</th>
+                    <th style="width: 20%; text-align: right;">Rincian</th>
+                    <th style="width: 20%; text-align: right;">Jumlah (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- I. PENDAPATAN -->
+                  <tr class="pl-section-head">
+                    <td colspan="3">I. PENDAPATAN OPERASIONAL CAFE</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-left: 24px;">Penjualan Kotor Menu Kasir (Gross Sales)</td>
+                    <td style="text-align: right;" id="tablePlGrossSales">Rp 0</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td style="padding-left: 24px;">Potongan / Diskon Promosi Penjualan (-)</td>
+                    <td style="text-align: right; color: var(--danger);" id="tablePlDiscount">Rp 0</td>
+                    <td></td>
+                  </tr>
+                  <tr class="pl-subtotal-row">
+                    <td><strong>TOTAL PENDAPATAN PENJUALAN BERSIH (NET REVENUE)</strong></td>
+                    <td></td>
+                    <td style="text-align: right; color: var(--primary);" id="tablePlNetRevenue"><strong>Rp 0</strong></td>
+                  </tr>
+
+                  <!-- II. HPP -->
+                  <tr class="pl-section-head">
+                    <td colspan="3">II. HARGA POKOK PENJUALAN (HPP / COGS)</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-left: 24px;">Modal Pokok Bahan Baku Menu Terjual</td>
+                    <td style="text-align: right;" id="tablePlCogsDetail">Rp 0</td>
+                    <td></td>
+                  </tr>
+                  <tr class="pl-subtotal-row">
+                    <td><strong>TOTAL HARGA POKOK PENJUALAN (HPP)</strong></td>
+                    <td></td>
+                    <td style="text-align: right; color: var(--warning);" id="tablePlTotalCogs"><strong>(Rp 0)</strong></td>
+                  </tr>
+
+                  <!-- LABA KOTOR -->
+                  <tr class="pl-grand-row" style="background: var(--bg-surface-muted);">
+                    <td><strong>LABA KOTOR (GROSS PROFIT)</strong></td>
+                    <td style="text-align: right;"><span class="badge badge-success" id="tablePlGrossMarginBadge">0.0%</span></td>
+                    <td style="text-align: right; color: var(--success); font-size: 15px;" id="tablePlGrossProfit"><strong>Rp 0</strong></td>
+                  </tr>
+
+                  <!-- III. BEBAN OPERASIONAL -->
+                  <tr class="pl-section-head">
+                    <td colspan="3">III. BEBAN OPERASIONAL CAFE (OPERATING EXPENSES)</td>
+                  </tr>
+                </tbody>
+                <tbody id="tablePlExpensesBody">
+                  <!-- dynamic expenses rendered by laporan.js -->
+                </tbody>
+                <tbody>
+                  <tr class="pl-subtotal-row">
+                    <td><strong>TOTAL BEBAN OPERASIONAL CAFE</strong></td>
+                    <td></td>
+                    <td style="text-align: right; color: var(--danger);" id="tablePlTotalExpenses"><strong>(Rp 0)</strong></td>
+                  </tr>
+
+                  <!-- IV. LABA BERSIH -->
+                  <tr class="pl-grand-row" style="background: rgba(16, 185, 129, 0.08);">
+                    <td><strong>LABA BERSIH USAHA (NET OPERATING PROFIT)</strong></td>
+                    <td style="text-align: right;"><span class="badge badge-primary" id="tablePlNetMarginBadge">0.0%</span></td>
+                    <td style="text-align: right; color: var(--primary); font-size: 17px;" id="tablePlNetProfit"><strong>Rp 0</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- App Footer -->
+      <footer style="padding: 16px 28px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          &copy; 2026 <strong>ZettCoffee POS</strong>. Sistem Kasir & Manajemen Cafe Profesional.
+        </div>
+        <div>
+          Modul: <strong>Laporan Penjualan & Analitik Keuangan Cafe</strong>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- MODAL DETAIL FAKTUR & CETAK STRUK ULANG -->
+  <div class="modal-backdrop" id="modalInvoiceDetail">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Faktur Transaksi Penjualan</h3>
+        <button class="btn btn-icon btn-secondary btn-sm" onclick="closeInvoiceModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" style="padding: 20px;">
+        <!-- Thermal Receipt Template -->
+        <div class="thermal-receipt printable-area" id="receiptPrintArea">
+          <div class="receipt-header">
+            <div class="receipt-store-title">ZETTCOFFEE OFFICIAL</div>
+            <div>Jl. Senopati No. 45, Kebayoran Baru, Jakarta Selatan</div>
+            <div>Telp: 0812-3456-7890 • IG: @zettcoffee.id</div>
+            <div class="receipt-divider"></div>
+            <div id="modalReceiptMeta" style="text-align: left; font-size: 11px;">
+              <div>Faktur : <span id="recInvoice">INV-0000</span></div>
+              <div>Kasir  : <span id="recCashier">Budi Santoso</span></div>
+              <div>Waktu  : <span id="recDate">-</span></div>
+            </div>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <!-- Items Table -->
+          <div id="modalReceiptItems">
+            <!-- populated by js -->
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-item-row">
+            <span>Subtotal:</span>
+            <span id="recSubtotal">Rp 0</span>
+          </div>
+          <div class="receipt-item-row">
+            <span>PPN (11%):</span>
+            <span id="recTax">Rp 0</span>
+          </div>
+          <div class="receipt-item-row">
+            <span>Diskon:</span>
+            <span id="recDiscount">Rp 0</span>
+          </div>
+          
+          <div class="receipt-divider"></div>
+          
+          <div class="receipt-total-row">
+            <span>TOTAL BAYAR:</span>
+            <span id="recTotal">Rp 0</span>
+          </div>
+          <div class="receipt-item-row">
+            <span>Bayar (<span id="recMethod">TUNAI</span>):</span>
+            <span id="recTendered">Rp 0</span>
+          </div>
+          <div class="receipt-item-row">
+            <span>Kembalian:</span>
+            <span id="recChange">Rp 0</span>
+          </div>
+
+          <div class="receipt-footer">
+            <div>Terima kasih telah berbelanja!</div>
+            <div>Barang yang dibeli tidak dapat ditukar</div>
+            <div style="margin-top: 4px; font-size: 9px;">*** POS RETAIL CLIENT-SIDE ***</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer no-print">
+        <button class="btn btn-secondary" onclick="closeInvoiceModal()">Tutup</button>
+        <button class="btn btn-primary" onclick="window.print()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Cetak Ulang Struk
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL CATAT BEBAN OPERASIONAL CAFE -->
+  <div class="modal-backdrop" id="modalAddExpense">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" style="display: inline-flex; align-items: center; gap: 8px;">
+            <svg width="18" height="18" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <circle cx="12" cy="12" r="2"/>
+              <path d="M6 12h.01M18 12h.01"/>
+            </svg>
+            Catat Beban / Biaya Operasional
+          </h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+            Tambahkan pengeluaran rutin cafe seperti listrik, gas, gaji, atau perlengkapan bar.
+          </p>
+        </div>
+        <button class="btn btn-icon btn-secondary btn-sm" onclick="closeExpenseModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="formAddExpense" onsubmit="event.preventDefault(); saveExpenseHandler();">
+          <div class="form-group">
+            <label class="form-label" for="expenseName">Nama Pengeluaran / Keterangan <span class="required">*</span></label>
+            <input type="text" id="expenseName" class="form-control" placeholder="Contoh: Beli Es Kristal Bar & Cup Takeaway" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expenseCategory">Kategori Beban <span class="required">*</span></label>
+            <select id="expenseCategory" class="form-control" required>
+              <option value="Utilitas">Utilitas (Listrik, Air, Gas, Wifi)</option>
+              <option value="Perlengkapan">Perlengkapan (Cup, Straw, Napkin, Tas)</option>
+              <option value="SDM">Tenaga Kerja & SDM (Gaji Barista, Lembur)</option>
+              <option value="Bahan Baku">Bahan Baku Tambahan / Bumbu Kitchen</option>
+              <option value="Lainnya">Operasional Lainnya & Perawatan Alat</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expenseAmount">Nominal Biaya (Rp) <span class="required">*</span></label>
+            <input type="number" id="expenseAmount" class="form-control" placeholder="0" min="1000" required style="font-size: 16px; font-weight: 700;">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expenseDate">Tanggal Pengeluaran <span class="required">*</span></label>
+            <input type="date" id="expenseDate" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="expenseNotes">Catatan Tambahan</label>
+            <input type="text" id="expenseNotes" class="form-control" placeholder="No. Nota / Toko Pembelian">
+          </div>
+
+          <div class="modal-footer" style="padding-left: 0; padding-right: 0; padding-bottom: 0;">
+            <button type="button" class="btn btn-secondary" onclick="closeExpenseModal()">Batal</button>
+            <button type="submit" class="btn btn-primary">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Simpan Pengeluaran
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED PRINTABLE REPORT FOR PROFESSIONAL PDF DOWNLOAD -->
+  <div id="printableProfitLossArea" class="printable-area" style="display: none;">
+    <div style="font-family: Arial, Helvetica, sans-serif; color: #000; line-height: 1.4; padding: 10px;">
+      
+      <!-- Kop Surat Formal -->
+      <div style="border-bottom: 3px double #000; padding-bottom: 12px; margin-bottom: 18px; text-align: center;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 1px;">ZETTCOFFEE SPECIALTY & ROASTERY</h2>
+        <div style="font-size: 11px; margin-top: 4px;">Jl. Senopati Raya No. 45, Kebayoran Baru, Jakarta Selatan — Telp: (021) 7890123</div>
+        <div style="font-size: 10px; color: #444;">NPWP: 01.234.567.8-012.000 | Email: finance@zettcoffee.com | Web: www.zettcoffee.com</div>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 16px;">
+        <h3 style="margin: 0; font-size: 16px; font-weight: 800; text-decoration: underline;">LAPORAN LABA RUGI KOMPREHENSIF (PROFIT & LOSS)</h3>
+        <div style="font-size: 11px; margin-top: 4px;">Periode Pembukuan: <strong id="printPlPeriodName">Semua Riwayat</strong></div>
+      </div>
+
+      <!-- Meta Info -->
+      <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 14px; border-bottom: 1px solid #ccc; padding-bottom: 6px;">
+        <div>Tanggal Cetak: <span id="printPlGeneratedAt">-</span></div>
+        <div>Petugas Otorisasi: <span id="printPlAuditor">Budi Santoso (Admin Keuangan)</span></div>
+      </div>
+
+      <!-- Financial Table -->
+      <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 24px;">
+        <thead>
+          <tr style="border-top: 1px solid #000; border-bottom: 1px solid #000; background: #f2f2f2;">
+            <th style="padding: 6px 8px; text-align: left; width: 60%;">DESKRIPSI AKUNTANSI KEUANGAN</th>
+            <th style="padding: 6px 8px; text-align: right; width: 20%;">RINCIAN (RP)</th>
+            <th style="padding: 6px 8px; text-align: right; width: 20%;">TOTAL (RP)</th>
+          </tr>
+        </thead>
+        <tbody id="printPlTableBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+
+      <!-- Signatures Block -->
+      <div style="display: flex; justify-content: space-between; margin-top: 40px; page-break-inside: avoid;">
+        <div style="text-align: center; width: 200px;">
+          <div style="font-size: 11px;">Dibuat & Dilaporkan Oleh,</div>
+          <div style="height: 60px;"></div>
+          <div style="font-weight: bold; text-decoration: underline; font-size: 11px;">Budi Santoso</div>
+          <div style="font-size: 10px;">Barista / Kasir Senior</div>
+        </div>
+
+        <div style="text-align: center; width: 200px;">
+          <div style="font-size: 11px;">Diverifikasi & Disetujui Oleh,</div>
+          <div style="height: 60px;"></div>
+          <div style="font-weight: bold; text-decoration: underline; font-size: 11px;">General Manager</div>
+          <div style="font-size: 10px;">Manajemen Operasional ZettCoffee</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 30px; border-top: 1px dashed #aaa; padding-top: 8px; font-size: 9px; color: #666; text-align: center;">
+        Dicetak secara otomatis oleh Sistem Point of Sales (POS ZettCoffee) &bull; Dokumen ini sah sebagai pertanggungjawaban operasional bisnis.
+      </div>
+    </div>
+  </div>
+
+  <!-- Core & AJAX Engine -->
+  <script src="../assets/js/app.js?v=3.0"></script>
+  <script src="../assets/js/ajax.js?v=3.0"></script>
+  <script src="../assets/js/spa-router.js?v=3.0"></script>
+  <!-- Modules -->
+  <script src="../assets/js/dashboard.js?v=3.0"></script>
+  <script src="../assets/js/kasir.js?v=3.0"></script>
+  <script src="../assets/js/data-master.js?v=3.0"></script>
+  <script src="../assets/js/form.js?v=3.0"></script>
+  <script src="../assets/js/laporan.js?v=3.0"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+/* ==========================================================================
+   RESPONSIVE STYLESHEET (responsive.css)
+   Total Breakpoint Optimizations for Mobile, Tablet, and Desktop Screens
+   ZettCoffee POS - Production Ready
+   ========================================================================== */
+
+/* --- Mobile Hamburger Menu Toggle Button --- */
+.mobile-nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 12px;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+.mobile-nav-toggle:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.mobile-nav-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* --- Sidebar Backdrop Overlay for Mobile Drawer --- */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --- Mobile Drawer Close Button (inside sidebar) --- */
+.sidebar-mobile-close {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  transition: var(--transition-smooth);
+}
+
+.sidebar-mobile-close:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* --- Mobile Floating Cart Bar (Kasir) --- */
+.mobile-cart-bar {
+  display: none;
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 10px 16px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  z-index: 900;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: slideUpFloat 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media screen and (min-width: 901px) {
+  .mobile-cart-bar {
+    display: none !important;
+  }
+}
+
+@keyframes slideUpFloat {
+  from { transform: translateY(100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.mobile-cart-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-cart-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mobile-cart-count-pill {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-surface);
+}
+
+/* --- Table Horizontal Scroll Helper --- */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+.table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: var(--radius-pill);
+}
+
+.table-responsive .data-table {
+  min-width: 680px;
+}
+
+/* ==========================================================================
+   DESKTOP / LAPTOP BREAKPOINTS (1280px and Above)
+   ========================================================================== */
+@media screen and (min-width: 1280px) {
+  .app-sidebar {
+    width: var(--sidebar-width);
+  }
+
+  .content-wrapper {
+    padding: 24px 28px;
+    gap: 24px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==========================================================================
+   MEDIUM LAPTOPS (Under 1280px)
+   ========================================================================== */
+@media screen and (max-width: 1280px) {
+  :root {
+    --right-panel-width: 310px;
+  }
+  
+  .content-wrapper {
+    padding: 20px 22px;
+    gap: 20px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ==========================================================================
+   TABLET LANDSCAPE & PORTRAIT (Under 1024px)
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+  .content-wrapper {
+    flex-direction: column;
+    padding: 18px 20px;
+  }
+
+  .right-panel {
+    width: 100%;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-box {
+    width: 220px;
+  }
+
+  .pos-cart-panel {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   MOBILE & SMALL TABLET (Under 900px)
+   ========================================================================== */
+@media screen and (max-width: 900px) {
+  :root {
+    --sidebar-width: 0px;
+    --header-height: 64px;
+  }
+
+  /* Show Hamburger Button */
+  .mobile-nav-toggle {
+    display: inline-flex;
+  }
+
+  /* Transform Sidebar into Off-Canvas Drawer */
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    height: 100vh;
+    border-radius: 0;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-modal);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+    align-items: stretch;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .app-sidebar.show-mobile {
+    transform: translateX(0);
+  }
+
+  .sidebar-mobile-close {
+    display: inline-flex;
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .sidebar-brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .sidebar-nav {
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .nav-item {
+    width: 100%;
+    height: 48px;
+    border-radius: var(--radius-md);
+    justify-content: flex-start;
+    padding: 0 16px;
+    gap: 14px;
+  }
+
+  .nav-item .nav-label {
+    display: inline-block !important;
+    font-size: 14px;
+    font-weight: 600;
+    color: inherit;
+  }
+
+  .nav-item[data-tooltip]::after {
+    display: none !important;
+  }
+
+  .theme-switch-pill {
+    width: 100%;
+    height: 44px;
+    flex-direction: row;
+    padding: 4px 14px;
+    margin-bottom: 24px;
+    justify-content: space-between;
+    border-radius: var(--radius-md);
+  }
+
+  body.dark-mode .theme-switch-pill .toggle-thumb {
+    transform: translateX(190px);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .app-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .app-header {
+    padding: 0 16px;
+  }
+
+  .header-actions .search-box {
+    display: none;
+  }
+
+  /* Kasir Mobile Improvements */
+  .mobile-cart-bar {
+    display: flex;
+  }
+
+  .canvas-area {
+    padding-bottom: 80px; /* Space for sticky bottom cart bar */
+  }
+
+  .pos-catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .pos-card-img {
+    height: 110px;
+  }
+
+  .pos-card-body {
+    padding: 10px 12px;
+  }
+
+  .pos-card-title {
+    font-size: 13px;
+  }
+
+  .sub-header-bar {
+    padding: 8px 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-pills-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .filter-pills-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   EXTRA SMALL SCREENS / PHONES (Under 540px)
+   ========================================================================== */
+@media screen and (max-width: 540px) {
+  .header-title-box {
+    max-width: 180px;
+  }
+
+  .header-title {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-subtitle {
+    display: none;
+  }
+
+  .header-user-info {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-actions .admin-only-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 16px;
+  }
+
+  .metric-value {
+    font-size: 22px;
+  }
+
+  .modal-container {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    margin: 8px auto !important;
+    padding: 0 !important;
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-header {
+    padding: 16px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 14px 16px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .modal-footer button,
+  .modal-footer .btn {
+    width: 100%;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .thermal-receipt {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .cart-item {
+    padding: 10px 12px;
+  }
+
+  .stock-stepper button {
+    width: 36px;
+    height: 36px;
+  }
+}

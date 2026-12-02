@@ -1,0 +1,18 @@
+sku,barcode,name,category_name,cost_price,selling_price,stock,min_stock,image
+COF-001,89920001,Espresso Single Origin,Coffee,7000,18000,50,10,https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400
+COF-002,89920002,Caffe Latte,Coffee,12000,28000,40,8,https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=400
+COF-003,89920003,Iced Americano,Coffee,9000,22000,50,8,https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400
+COF-004,89920004,Cappuccino Classic,Coffee,12000,28000,35,5,https://images.unsplash.com/photo-1534778101976-62847782c213?w=400
+COF-005,89920005,Caramel Macchiato,Coffee,15000,32000,28,5,https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=400
+COF-006,89920006,Manual Brew V60 Gayo,Coffee,14000,30000,20,5,https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400
+NON-001,89920007,Uji Matcha Latte,Non-Coffee,13000,25000,30,5,https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=400
+NON-002,89920008,Signature Dark Chocolate,Non-Coffee,12000,26000,25,5,https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=400
+NON-003,89920009,Earl Grey Milk Tea,Non-Coffee,10000,24000,32,5,https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400
+NON-004,89920010,Lemon Iced Peach Tea,Non-Coffee,8000,20000,40,5,https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400
+BAK-001,89920011,Almond Croissant Butter,Pastry & Bakery,15000,30000,15,3,https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400
+BAK-002,89920012,Pain Au Chocolat,Pastry & Bakery,14000,28000,12,3,https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=400
+BAK-003,89920013,Cinnamon Roll Glaze,Pastry & Bakery,11000,24000,18,4,https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=400
+BAK-004,89920014,New York Cheesecake,Pastry & Bakery,18000,35000,8,2,https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400
+SNK-001,89920015,Truffle French Fries,Meals & Snacks,10000,20000,35,5,https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400
+SNK-002,89920016,Spaghetti Aglio Olio,Meals & Snacks,16000,35000,20,4,https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400
+SNK-003,89920017,Nasi Goreng Special Cafe,Meals & Snacks,18000,38000,25,5,https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400

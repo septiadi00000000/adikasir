@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Ringkasan Penjualan — POS Toko</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=3.0">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=3.0">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+  <!-- Chart.js for client-side analytics visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    try {
+      var u = JSON.parse(localStorage.getItem('POS_CURRENT_USER') || '{}');
+      var r = String(u.role || '').toLowerCase();
+      if (r && r.indexOf('admin') === -1) {
+        document.documentElement.classList.add('role-kasir');
+      } else {
+        document.documentElement.classList.add('role-admin');
+      }
+    } catch(e) {}
+  </script>
+</head>
+
+<body>
+  <div class="app-layout">
+
+    <!-- FLOATING SLIM CAPSULE SIDEBAR -->
+    <aside class="app-sidebar" id="appSidebar">
+      <!-- Brand Logo -->
+      <div class="sidebar-brand">
+        <a href="dashboard.html" class="brand-icon" title="ZettCoffee Shop">
+          <span style="font-weight: 800; font-size: 16px; letter-spacing: 0.5px;">ZC</span>
+        </a>
+        <div class="sidebar-brand-title" style="display: none;">
+          <span>ZettCoffee Shop</span>
+        </div>
+        <button type="button" class="sidebar-mobile-close" title="Tutup Menu">&times;</button>
+      </div>
+
+      <!-- Theme Switcher Pill -->
+      <div class="theme-switch-pill" id="sidebarThemeToggle" title="Ganti Mode Terang / Gelap">
+        <div class="toggle-thumb">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </div>
+        <span class="theme-icon-static">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="sidebar-nav">
+        <!-- 1. Dashboard (Admin Only) -->
+        <a href="dashboard.html" class="nav-item active" data-tooltip="Dashboard Ringkasan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+
+        <!-- 2. Menu / POS Kasir (Kasir & Admin) -->
+        <a href="kasir.html" class="nav-item" data-tooltip="Menu (Kasir POS)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="nav-label">Menu</span>
+        </a>
+
+        <!-- 3. Transaksi Baru (Pesanan Aktif - Kasir & Admin) -->
+        <a href="transaksi-baru.html" class="nav-item" data-tooltip="Transaksi Baru (Pesanan Aktif)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span class="nav-label">Transaksi Baru</span>
+        </a>
+
+        <!-- 4. Riwayat Transaksi (Kasir & Admin) -->
+        <a href="riwayat-transaksi.html" class="nav-item" data-tooltip="Riwayat Transaksi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+          <span class="nav-label">Riwayat Transaksi</span>
+        </a>
+
+        <!-- 6. Master Data Produk (Admin Only) -->
+        <a href="data-master.html" class="nav-item" data-tooltip="Data Master Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          <span class="nav-label">Master Data</span>
+        </a>
+
+        <!-- 7. Tambah Menu (Admin Only) -->
+        <a href="form.html" class="nav-item" data-tooltip="Tambah / Edit Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          <span class="nav-label">Tambah Menu</span>
+        </a>
+
+        <!-- 8. Laporan Penjualan (Admin Only) -->
+        <a href="laporan.html" class="nav-item" data-tooltip="Laporan Penjualan & Keuangan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span class="nav-label">Laporan</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Avatar -->
+      <div class="sidebar-footer">
+        <a href="../index.html" class="user-avatar-pill" title="Ganti Sesi / Logout">BS</a>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="app-main">
+
+      <!-- Top Header / Navbar -->
+      <header class="app-header">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Buka Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div class="header-title-box">
+            <div class="header-title-row">
+              <span class="header-badge">ZettCoffee Shop</span>
+              <h1 class="header-title">Live Store Overview</h1>
+            </div>
+            <p class="header-subtitle">Pemantauan operasional dan transaksi harian toko secara real-time</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="dashboardSearch" placeholder="Cari faktur / pelanggan..." aria-label="Search">
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="btnExportSummary" title="Unduh Ringkasan">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Ekspor Data
+          </button>
+
+          <a href="form.html" class="btn btn-primary btn-sm admin-only-el">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Input Barang
+          </a>
+
+          <a href="kasir.html" class="btn btn-primary btn-sm kasir-only-el">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            Buka Kasir
+          </a>
+
+          <div class="header-user-badge" onclick="window.location.href='../index.html'" title="Keluar / Ganti Akun">
+            <div class="header-user-avatar">BS</div>
+            <div class="header-user-info">
+              <span class="header-user-name">Budi Santoso</span>
+              <span class="header-user-role">Kasir 1 (Shift Pagi)</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sub-header Filter Bar -->
+      <div class="sub-header-bar">
+        <div class="filter-pills-group" id="filterStatusGroup">
+          <button class="filter-pill active" data-filter="all">
+            Semua Status <span class="pill-counter" id="countAllTrx">0</span>
+          </button>
+          <button class="filter-pill" data-filter="TUNAI">
+            Pembayaran Tunai <span class="pill-counter" id="countCashTrx">0</span>
+          </button>
+          <button class="filter-pill" data-filter="QRIS">
+            QRIS & Digital <span class="pill-counter" id="countQrisTrx">0</span>
+          </button>
+          <button class="filter-pill" data-filter="DEBIT">
+            Kartu Debit <span class="pill-counter" id="countDebitTrx">0</span>
+          </button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="badge badge-success">● LocalStorage Sinkron</span>
+        </div>
+      </div>
+
+      <!-- Main Split Content Area -->
+      <div class="content-wrapper">
+
+        <!-- Central Canvas -->
+        <section class="canvas-area">
+
+          <!-- Key Metrics Grid -->
+          <div class="metrics-grid">
+            <!-- Metric 1: Total Omzet -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Total Omzet Penjualan</span>
+                <div class="metric-icon-box icon-blue">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="valTotalRevenue">Rp 0</div>
+              <div class="metric-footer">
+                <span class="metric-badge positive">+14.2%</span>
+                <span>Tren omzet akumulasi</span>
+              </div>
+            </div>
+
+            <!-- Metric 2: Transaksi Selesai -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Transaksi Selesai</span>
+                <div class="metric-icon-box icon-green">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="valTotalTrx">0 Trx</div>
+              <div class="metric-footer">
+                <span class="metric-badge positive">100% Berhasil</span>
+                <span>Seluruh nota terbit</span>
+              </div>
+            </div>
+
+            <!-- Metric 3: Produk Terjual -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Produk Terjual</span>
+                <div class="metric-icon-box icon-amber">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="valItemsSold">0 Pcs</div>
+              <div class="metric-footer">
+                <span class="metric-badge positive">Aktif</span>
+                <span>Pergerakan stok kasir</span>
+              </div>
+            </div>
+
+            <!-- Metric 4: Peringatan Stok -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Perhatian Stok</span>
+                <div class="metric-icon-box icon-red">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                      d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-value" id="valCriticalStock">0 Item</div>
+              <div class="metric-footer">
+                <span class="metric-badge warning" id="badgeStockStatus">Perlu Restok</span>
+                <a href="data-master.html" class="admin-only-el" style="color: var(--primary); font-weight: 600;">Periksa &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sales Analytics Chart Card (Chart.js) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  <svg width="18" height="18" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                  </svg>
+                  Grafik Tren Omzet Penjualan (7 Hari Terakhir)
+                </h2>
+                <p class="card-subtitle">Visualisasi performa pendapatan harian dari data transaksi client-side</p>
+              </div>
+              <div
+                style="font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 4px 10px; border-radius: var(--radius-sm);">
+                Chart.js Library
+              </div>
+            </div>
+            <div style="position: relative; height: 260px; width: 100%;">
+              <canvas id="salesTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Grid: Produk Terlaris & Ringkasan Inventaris (Berdasarkan Desain Referensi) -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+            <!-- Widget 1: Produk Terlaris -->
+            <div class="card" style="margin-bottom: 0;">
+              <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                <div>
+                  <h3 class="card-title" style="font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px;">
+                    <span>Produk Terlaris</span>
+                  </h3>
+                  <p class="card-subtitle" style="font-size: 11px;">Peringkat produk berdasarkan jumlah cup/item terjual</p>
+                </div>
+                <span class="badge" style="font-size: 10px; background: var(--bg-surface-muted);">Top 4 Menu</span>
+              </div>
+              <div id="topProductsList" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Populated by dashboard.js -->
+              </div>
+            </div>
+
+            <!-- Widget 2: Ringkasan Inventaris -->
+            <div class="card" style="margin-bottom: 0;">
+              <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                <div>
+                  <h3 class="card-title" style="font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px;">
+                    <span>Ringkasan Inventaris</span>
+                  </h3>
+                  <p class="card-subtitle" style="font-size: 11px;">Kondisi ketersediaan seluruh stok komoditas kafe</p>
+                </div>
+                <a href="data-master.html" class="admin-only-el" style="font-size: 11px; color: var(--primary); font-weight: 700;">Kelola Stok &rarr;</a>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: var(--success-light); border-radius: var(--radius-sm);">
+                  <span style="color: var(--success-text); font-weight: 600;">Stok Aman</span>
+                  <strong style="color: var(--success-text);" id="statStockSafe">0 produk</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: var(--warning-light); border-radius: var(--radius-sm);">
+                  <span style="color: var(--warning-text); font-weight: 600;">Stok Menipis</span>
+                  <strong style="color: var(--warning-text);" id="statStockWarning">0 produk</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: var(--danger-light); border-radius: var(--radius-sm);">
+                  <span style="color: var(--danger-text); font-weight: 600;">Stok Habis</span>
+                  <strong style="color: var(--danger-text);" id="statStockOut">0 produk</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Feed Widget: Transaksi Terbaru (Ringkas 3-5 Transaksi) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  <svg width="18" height="18" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  Transaksi Terbaru (Live Feed)
+                </h2>
+                <p class="card-subtitle">Menampilkan 5 nota transaksi terkini di kasir</p>
+              </div>
+              <a href="riwayat-transaksi.html" class="btn btn-secondary btn-sm" style="font-weight: 700;">
+                Lihat Semua Riwayat &rarr;
+              </a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="dashboardRecentTable">
+                <thead>
+                  <tr>
+                    <th>No. Faktur</th>
+                    <th>Waktu</th>
+                    <th>Pelanggan</th>
+                    <th>Layanan</th>
+                    <th>Rincian Item</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTrxTbody">
+                  <!-- Populated by dashboard.js (3-5 items) -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Side Panel: Shift & System Stats -->
+        <aside class="right-panel">
+
+          <!-- Shift / Role Overview Card -->
+          <div class="card">
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+              <div id="dashOperatorAvatar"
+                style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-glow);">
+                BS
+              </div>
+              <div>
+                <h4 id="dashOperatorName" style="font-size: 15px; font-weight: 700; color: var(--text-primary);">Budi Santoso</h4>
+                <p id="dashOperatorSub" style="font-size: 12px; color: var(--text-muted);">Operator Kasir • Shift Pagi</p>
+                <span id="dashOperatorBadge" class="badge badge-success" style="margin-top: 4px;">● Shift Berjalan</span>
+              </div>
+            </div>
+
+            <div
+              style="border-top: 1px solid var(--border-subtle); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between;">
+                <span id="dashTerminalLabel" style="color: var(--text-muted);">Terminal:</span>
+                <span id="dashTerminalValue" style="font-weight: 700;">POS-01 (Utama)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted);">Omzet Shift Ini:</span>
+                <span style="font-weight: 700; color: var(--primary);" id="shiftOmzetVal">Rp 0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted);">Porsi Tunai:</span>
+                <span style="font-weight: 600;" id="shiftCashVal">Rp 0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted);">Porsi Non-Tunai:</span>
+                <span style="font-weight: 600;" id="shiftNonCashVal">Rp 0</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px;">
+              <!-- Tombol Khusus Kasir -->
+              <a href="kasir.html" class="btn btn-primary kasir-only-el" style="width: 100%;">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                </svg>
+                Masuk Kasir POS &rarr;
+              </a>
+              <a href="transaksi-baru.html" class="btn btn-secondary btn-sm kasir-only-el" style="width: 100%;">
+                Antrean Pesanan Aktif
+              </a>
+
+              <!-- Tombol Khusus Admin (Fokus Inventaris & Laporan) -->
+              <a href="form.html" class="btn btn-primary admin-only-el" style="width: 100%;">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Input Barang Baru &rarr;
+              </a>
+              <a href="data-master.html" class="btn btn-secondary btn-sm admin-only-el" style="width: 100%;">
+                Kelola Master Produk & Stok
+              </a>
+              <a href="laporan.html" class="btn btn-secondary btn-sm admin-only-el" style="width: 100%;">
+                Laporan Penjualan & Laba-Rugi
+              </a>
+            </div>
+          </div>
+
+          <!-- Inventory Health Card -->
+          <div class="card">
+            <h4 class="card-title" style="margin-bottom: 12px;">Kesehatan Stok Inventaris</h4>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                <span style="color: var(--text-secondary); display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--success);"></span>
+                  Stok Aman (> 5)
+                </span>
+                <strong id="statStockSafe">0</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                <span style="color: var(--text-secondary); display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--warning);"></span>
+                  Stok Kritis (&le; 5)
+                </span>
+                <strong id="statStockWarning" style="color: var(--warning);">0</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                <span style="color: var(--text-secondary); display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--danger);"></span>
+                  Stok Habis (0)
+                </span>
+                <strong id="statStockOut" style="color: var(--danger);">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick System Diagnostic -->
+          <div class="card">
+            <h4 class="card-title" style="margin-bottom: 10px;">Status Sistem</h4>
+            <div
+              style="font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
+              <div>Penyimpanan Lokal: <strong style="color: var(--success);">Aktif & Sinkron</strong></div>
+              <div>Mesin Analitik: <strong style="color: var(--success);">Chart Engine Siap</strong></div>
+              <div>Mode Tampilan: <strong style="color: var(--success);">Desktop & Mobile</strong></div>
+              <button class="btn btn-outline btn-sm admin-only-el" style="margin-top: 6px;" onclick="resetPosDataConfirm()">
+                Pulihkan Data Default Menu
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- App Footer -->
+      <footer
+        style="padding: 16px 28px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          &copy; 2026 <strong>ZettCoffee POS</strong>. Sistem Kasir & Manajemen Cafe Profesional.
+        </div>
+        <div style="display: flex; gap: 16px;">
+          <span>Sistem: <strong style="color: var(--success);">Online (Active)</strong></span>
+          <span>Versi: <strong>3.0 Production</strong></span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Core Engine -->
+  <script src="../assets/js/app.js?v=3.1"></script>
+  <script src="../assets/js/dashboard.js?v=3.1"></script>
+  <script src="../assets/js/spa-router.js?v=3.1"></script>
+</body>

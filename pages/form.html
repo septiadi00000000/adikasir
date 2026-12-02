@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Input & Edit Produk — POS Toko</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    try {
+      var u = JSON.parse(localStorage.getItem('POS_CURRENT_USER') || '{}');
+      var r = String(u.role || '').toLowerCase();
+      if (r && r.indexOf('admin') === -1) {
+        document.documentElement.classList.add('role-kasir');
+        window.location.replace('kasir.html');
+      } else {
+        document.documentElement.classList.add('role-admin');
+      }
+    } catch(e) {}
+  </script>
+</head>
+<body>
+  <div class="app-layout">
+    
+    <!-- FLOATING SLIM CAPSULE SIDEBAR -->
+    <aside class="app-sidebar" id="appSidebar">
+      <!-- Brand Logo -->
+      <div class="sidebar-brand">
+        <a href="dashboard.html" class="brand-icon" title="ZettCoffee Shop">
+          <span style="font-weight: 800; font-size: 16px; letter-spacing: 0.5px;">ZC</span>
+        </a>
+        <div class="sidebar-brand-title" style="display: none;">
+          <span>ZettCoffee Shop</span>
+        </div>
+        <button type="button" class="sidebar-mobile-close" title="Tutup Menu">&times;</button>
+      </div>
+
+      <!-- Theme Switcher Pill -->
+      <div class="theme-switch-pill" id="sidebarThemeToggle" title="Ganti Mode Terang / Gelap">
+        <div class="toggle-thumb">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </div>
+        <span class="theme-icon-static">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="sidebar-nav">
+        <!-- 1. Dashboard (Admin Only) -->
+        <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard Ringkasan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Dashboard</span>
+        </a>
+
+        <!-- 2. Menu / POS Kasir (Kasir & Admin) -->
+        <a href="kasir.html" class="nav-item" data-tooltip="Menu (Kasir POS)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Menu</span>
+        </a>
+
+        <!-- 3. Transaksi Baru (Pesanan Aktif - Kasir & Admin) -->
+        <a href="transaksi-baru.html" class="nav-item" data-tooltip="Transaksi Baru (Pesanan Aktif)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span class="nav-label" style="display: none;">Transaksi Baru</span>
+        </a>
+
+        <!-- 4. Riwayat Transaksi (Kasir & Admin) -->
+        <a href="riwayat-transaksi.html" class="nav-item" data-tooltip="Riwayat Transaksi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+          <span class="nav-label" style="display: none;">Riwayat Transaksi</span>
+        </a>
+
+        <!-- 6. Master Data Produk (Admin Only) -->
+        <a href="data-master.html" class="nav-item" data-tooltip="Data Master Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Master Data</span>
+        </a>
+
+        <!-- 7. Tambah Menu (Admin Only) -->
+        <a href="form.html" class="nav-item active" data-tooltip="Tambah / Edit Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          <span class="nav-label" style="display: none;">Tambah Menu</span>
+        </a>
+
+        <!-- 8. Laporan Penjualan (Admin Only) -->
+        <a href="laporan.html" class="nav-item" data-tooltip="Laporan Penjualan & Laba Rugi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span class="nav-label" style="display: none;">Laporan</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Avatar -->
+      <div class="sidebar-footer">
+        <a href="../index.html" class="user-avatar-pill" title="Logout">BS</a>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="app-main">
+      
+      <!-- Top Header / Navbar -->
+      <header class="app-header">
+        <div style="display: flex; align-items: center;">
+          <button class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Buka Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          
+          <div class="header-title-box">
+            <div class="header-title-row">
+              <span class="header-badge" id="formHeaderBadge">Input Data</span>
+              <h1 class="header-title" id="formHeaderTitle">Formulir Produk</h1>
+            </div>
+            <p class="header-subtitle">Validasi client-side interaktif dengan sinkronisasi ke LocalStorage</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="data-master.html" class="btn btn-secondary btn-sm">
+            &larr; Kembali ke Katalog
+          </a>
+          
+          <div class="header-user-badge" onclick="window.location.href='../index.html'">
+            <div class="header-user-avatar">BS</div>
+            <div class="header-user-info">
+              <span class="header-user-name">Budi Santoso</span>
+              <span class="header-user-role">Admin Pengelola</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sub-header Breadcrumb Bar -->
+      <div class="sub-header-bar">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+          <a href="data-master.html" style="color: var(--primary); font-weight: 600;">Data Master</a>
+          <span style="color: var(--text-muted);">&rsaquo;</span>
+          <span id="breadcrumbCurrent" style="color: var(--text-secondary); font-weight: 600;">Tambah Produk Baru</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">
+          Mode: <strong id="formModeText" style="color: var(--primary);">Tambah Baru</strong>
+        </div>
+      </div>
+
+      <!-- Main Split Content Area -->
+      <div class="content-wrapper">
+        
+        <!-- Form Main Column -->
+        <section class="canvas-area">
+          
+          <form id="productMainForm" novalidate>
+            <input type="hidden" id="editProductId" value="">
+
+            <div class="card" style="margin-bottom: 20px;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Informasi Dasar Komoditas</h2>
+                  <p class="card-subtitle">Identitas unik komoditas, kode barcode, dan penamaan resmi</p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="productSku">
+                    Kode SKU <span class="required">*</span>
+                  </label>
+                  <input type="text" id="productSku" class="form-control" placeholder="Contoh: COF-001" required>
+                  <span class="form-hint">Kode unik produk toko untuk pelacakan inventaris</span>
+                  <span class="form-error" id="errorSku"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="productBarcode">
+                    Nomor Barcode / EAN
+                  </label>
+                  <input type="text" id="productBarcode" class="form-control" placeholder="Contoh: 89920001">
+                  <span class="form-hint">Digunakan saat pemindaian barcode kasir</span>
+                  <span class="form-error" id="errorBarcode"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label class="form-label" for="productName">
+                    Nama Produk <span class="required">*</span>
+                  </label>
+                  <input type="text" id="productName" class="form-control" placeholder="Masukkan nama menu (cth: Espresso Single Origin, Matcha Latte, Almond Croissant)" required>
+                  <span class="form-error" id="errorName"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label class="form-label" for="productCategory">
+                    Kategori Barang <span class="required">*</span>
+                  </label>
+                  <select id="productCategory" class="form-control" required>
+                    <option value="">-- Pilih Kategori Menu --</option>
+                    <option value="Coffee">Coffee</option>
+                    <option value="Non-Coffee">Non-Coffee</option>
+                    <option value="Pastry & Bakery">Pastry & Bakery</option>
+                    <option value="Meals & Snacks">Meals & Snacks</option>
+                  </select>
+                  <span class="form-error" id="errorCategory"></span>
+                </div>
+              </div>
+
+              <!-- Upload Foto Produk (File Input & Drag-and-Drop Zone Base64) -->
+              <div class="form-row">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label class="form-label" for="fotoProduk" style="margin-bottom: 0;">
+                      Foto Produk Menu
+                    </label>
+                    <span class="badge badge-primary" style="font-size: 10px;">Format Base64 Aman</span>
+                  </div>
+
+                  <!-- Drag-and-Drop Zone -->
+                  <div class="image-dropzone" id="imageDropzone">
+                    <input type="file" id="fotoProduk" accept="image/*" style="display: none;">
+                    <input type="hidden" id="productImageBase64" value="">
+
+                    <!-- Empty State -->
+                    <div class="dropzone-content" id="dropzoneEmptyState">
+                      <div class="dropzone-icon">
+                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                          <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                          <circle cx="8.5" cy="8.5" r="1.5"/>
+                          <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                      </div>
+                      <div class="dropzone-title">
+                        <strong>Klik untuk memilih foto</strong> atau seret file gambar ke sini
+                      </div>
+                      <div class="dropzone-hint">
+                        Mendukung format JPG, PNG, WEBP, GIF (Otomatis dipratinjau & dikonversi ke Base64)
+                      </div>
+                      <button type="button" class="btn btn-secondary btn-sm" id="btnBrowseFile" style="margin-top: 10px;" onclick="document.getElementById('fotoProduk').click()">
+                        Jelajahi File Komputer
+                      </button>
+                    </div>
+
+                    <!-- File Loaded / Selected State -->
+                    <div class="dropzone-file-info" id="dropzoneFileInfo" style="display: none;">
+                      <div style="display: flex; align-items: center; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                        <img id="dropzoneThumbnail" src="" alt="Thumbnail" style="width: 48px; height: 48px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm);">
+                        <div style="text-align: left; min-width: 160px;">
+                          <div id="dropzoneFileName" style="font-size: 13px; font-weight: 700; color: var(--text-primary); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">gambar.jpg</div>
+                          <div id="dropzoneFileSize" style="font-size: 11px; color: var(--text-muted);">150 KB • Base64 Siap Simpan</div>
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                          <button type="button" class="btn btn-secondary btn-sm" id="btnChangeImage" onclick="document.getElementById('fotoProduk').click()" title="Ganti Berkas Gambar">
+                            Ganti
+                          </button>
+                          <button type="button" class="btn btn-danger-outline btn-sm" id="btnRemoveImage" onclick="removeUploadedImage()" title="Hapus Gambar Terunggah">
+                            Hapus
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="form-hint" style="margin-top: 6px; display: block;">
+                    Gambar disimpan langsung di LocalStorage sebagai Base64, sehingga dijamin tampil lancar di terminal kasir tanpa broken link Google Drive.
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Pricing & Inventory Section -->
+            <div class="card" style="margin-bottom: 20px;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Harga Jual & Manajemen Stok</h2>
+                  <p class="card-subtitle">Kalkulasi margin keuntungan kotor dan ambang batas peringatan stok</p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="costPrice">
+                    Harga Modal (Beli) (Rp) <span class="required">*</span>
+                  </label>
+                  <input type="number" id="costPrice" class="form-control" placeholder="0" min="0" required>
+                  <span class="form-hint">Harga pembelian dari distributor / supplier</span>
+                  <span class="form-error" id="errorCostPrice"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="sellingPrice">
+                    Harga Jual Kasir (Rp) <span class="required">*</span>
+                  </label>
+                  <input type="number" id="sellingPrice" class="form-control" placeholder="0" min="100" required>
+                  <span class="form-hint">Harga yang dibebankan kepada konsumen akhir</span>
+                  <span class="form-error" id="errorSellingPrice"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="productStock">
+                    Jumlah Kuantitas Stok Awal <span class="required">*</span>
+                  </label>
+                  <input type="number" id="productStock" class="form-control" placeholder="0" min="0" required>
+                  <span class="form-hint">Total fisik barang yang tersedia saat ini di toko</span>
+                  <span class="form-error" id="errorStock"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="minStock">
+                    Batas Kritis Minimum Stok <span class="required">*</span>
+                  </label>
+                  <input type="number" id="minStock" class="form-control" value="5" min="1" required>
+                  <span class="form-hint">Sistem akan memberi tanda 'Kritis' jika stok mencapai angka ini</span>
+                  <span class="form-error" id="errorMinStock"></span>
+                </div>
+              </div>
+
+              <!-- Live Margin Calculator Alert -->
+              <div style="background: var(--bg-surface-muted); border: 1px dashed var(--border-subtle); border-radius: var(--radius-md); padding: 14px 18px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                  <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700;">
+                    Estimasi Keuntungan Kotor:
+                  </span>
+                  <div style="font-size: 16px; font-weight: 800; color: var(--success);" id="liveProfitDisplay">
+                    Rp 0 / item
+                  </div>
+                </div>
+                <div>
+                  <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700;">
+                    Persentase Margin:
+                  </span>
+                  <div>
+                    <span class="badge badge-success" id="liveMarginBadge" style="font-size: 13px; font-weight: 800;">
+                      0%
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Form Actions Buttons -->
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 30px;">
+              <button type="button" class="btn btn-secondary" id="btnResetForm">
+                Reset Formulir
+              </button>
+              <a href="data-master.html" class="btn btn-secondary">
+                Batal
+              </a>
+              <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitForm">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Simpan Data Produk
+              </button>
+            </div>
+
+          </form>
+
+        </section>
+
+        <!-- Right Side Panel: Live Product Card Preview -->
+        <aside class="right-panel">
+          
+          <div class="card">
+            <h4 class="card-title" style="margin-bottom: 12px;">Live Preview Kartu Produk</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+              Pratinjau tampilan visual produk ini ketika tampil di terminal kasir atau data master
+            </p>
+
+            <div style="border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-surface); box-shadow: var(--shadow-sm);">
+              <div style="width: 100%; height: 160px; background: var(--bg-surface-muted); position: relative; overflow: hidden;">
+                <img id="previewImg" src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=200&auto=format&fit=crop&q=60" 
+                     alt="Preview" style="width: 100%; height: 100%; object-fit: cover;"
+                     onerror="this.src='https://placehold.co/300x160?text=Preview+Produk'">
+                <span id="previewCategoryBadge" style="position: absolute; top: 10px; right: 10px; background: rgba(15, 23, 42, 0.75); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">
+                  Minuman
+                </span>
+              </div>
+              
+              <div style="padding: 16px;">
+                <span id="previewSku" style="font-size: 11px; color: var(--text-muted); font-family: monospace;">
+                  SKU-0021
+                </span>
+                <h3 id="previewTitle" style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin: 4px 0 8px;">
+                  Nama Produk
+                </h3>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <div>
+                    <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Harga Jual</span>
+                    <div id="previewSellingPrice" style="font-size: 16px; font-weight: 800; color: var(--primary);">
+                      Rp 0
+                    </div>
+                  </div>
+                  <div>
+                    <span id="previewStockBadge" class="badge badge-success">
+                      Stok: 0 Pcs
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Action Buttons: Ganti / Hapus Gambar (Requirement 4) -->
+                <div style="display: flex; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--border-subtle);">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnPreviewChangeImg" style="flex: 1; font-size: 11px; padding: 6px 8px;" onclick="triggerImageUpload()">
+                    Ganti Gambar
+                  </button>
+                  <button type="button" class="btn btn-danger-outline btn-sm" id="btnPreviewRemoveImg" style="font-size: 11px; padding: 6px 10px;" onclick="removeUploadedImage()" title="Hapus foto produk dan gunakan ikon default">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preset Images Card -->
+          <div class="card">
+            <h4 class="card-title" style="margin-bottom: 10px;">Contoh Gambar Produk</h4>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="setPresetImage('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=200&auto=format&fit=crop&q=60')">
+                Kopi / Minuman Panas
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="setPresetImage('https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200&auto=format&fit=crop&q=60')">
+                Susu / Dairy
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="setPresetImage('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200&auto=format&fit=crop&q=60')">
+                Roti / Makanan Bakery
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="setPresetImage('https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=200&auto=format&fit=crop&q=60')">
+                Snack / Keripik
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- App Footer -->
+      <footer style="padding: 16px 28px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          &copy; 2026 <strong>ZettCoffee POS</strong>. Sistem Kasir & Manajemen Cafe Profesional.
+        </div>
+        <div>
+          Validasi Form: <strong>Validasi Real-time & Base64 Encoder</strong>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Core & AJAX Engine -->
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/ajax.js"></script>
+  <script src="../assets/js/spa-router.js"></script>
+  <!-- Modules -->
+  <script src="../assets/js/dashboard.js"></script>
+  <script src="../assets/js/kasir.js"></script>
+  <script src="../assets/js/data-master.js"></script>
+  <script src="../assets/js/form.js"></script>
+  <script src="../assets/js/laporan.js"></script>
+</body>
+</html>

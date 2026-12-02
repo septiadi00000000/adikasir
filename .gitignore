@@ -1,0 +1,24 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment & Local Configs
+.env
+.env.*
+
+# Logs & Temp Files
+*.log
+*.tmp
+*.bak
+
+# Dependencies (if added in future)
+node_modules/
+vendor/
+
+# Runtime Uploaded QRIS Images
+assets/img/qris_merchant_*

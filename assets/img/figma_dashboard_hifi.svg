@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="100%" height="100%">
+  <defs>
+    <!-- Soft Multi-tier Shadows -->
+    <filter id="softCardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.04"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.02"/>
+    </filter>
+    <filter id="sidebarShadow" x="-20%" y="-10%" width="140%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="pillGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#2563EB" flood-opacity="0.3"/>
+    </filter>
+
+    <!-- Chart Gradient -->
+    <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Button Gradient -->
+    <linearGradient id="primaryBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-h1 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; fill: #0F172A; font-size: 22px; }
+    .font-h2 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; fill: #0F172A; font-size: 16px; }
+    .font-sub { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 500; fill: #64748B; font-size: 13px; }
+    .font-metric { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; fill: #0F172A; font-size: 22px; letter-spacing: -0.5px; }
+    .font-label { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; fill: #64748B; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .font-body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 500; fill: #334155; font-size: 12px; }
+    .font-badge { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 11px; }
+  </style>
+
+  <!-- Clean Off-White Canvas Background (OrchestrateIQ aesthetic) -->
+  <rect width="1200" height="780" fill="#F4F6F9"/>
+
+  <!-- 1. FLOATING SLIM CAPSULE SIDEBAR (Left 64px) -->
+  <g transform="translate(24, 24)">
+    <rect width="64" height="732" rx="32" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#sidebarShadow)"/>
+
+    <!-- Theme Switcher Pill (Sun/Moon) -->
+    <g transform="translate(18, 20)">
+      <rect width="28" height="54" rx="14" fill="#F1F5F9"/>
+      <!-- Active Sun Icon circle -->
+      <circle cx="14" cy="14" r="10" fill="#FFFFFF" filter="url(#softCardShadow)"/>
+      <circle cx="14" cy="14" r="4" fill="#F59E0B"/>
+      <!-- Moon Icon small -->
+      <path d="M12 40 A4 4 0 0 0 16 44 A4.5 4.5 0 0 1 12 40 Z" fill="#94A3B8"/>
+    </g>
+
+    <!-- Nav Item 1: Dashboard (ACTIVE BLUE CIRCULAR PILL) -->
+    <g transform="translate(12, 100)">
+      <circle cx="20" cy="20" r="20" fill="#2563EB" filter="url(#pillGlow)"/>
+      <!-- Grid 4-square icon -->
+      <rect x="13" y="13" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
+      <rect x="21" y="13" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
+      <rect x="13" y="21" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
+      <rect x="21" y="21" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Nav Item 2: POS Cashier -->
+    <g transform="translate(12, 156)">
+      <circle cx="20" cy="20" r="20" fill="transparent"/>
+      <rect x="12" y="14" width="16" height="12" rx="2" fill="none" stroke="#64748B" stroke-width="1.8"/>
+      <path d="M14 20 L26 20" stroke="#64748B" stroke-width="1.5"/>
+      <circle cx="16" cy="22" r="1" fill="#64748B"/>
+      <circle cx="20" cy="22" r="1" fill="#64748B"/>
+      <circle cx="24" cy="22" r="1" fill="#64748B"/>
+    </g>
+
+    <!-- Nav Item 3: Data Master Produk -->
+    <g transform="translate(12, 212)">
+      <circle cx="20" cy="20" r="20" fill="transparent"/>
+      <rect x="13" y="13" width="14" height="14" rx="3" fill="none" stroke="#64748B" stroke-width="1.8"/>
+      <path d="M17 13 L17 27 M13 18 L27 18" stroke="#64748B" stroke-width="1.5"/>
+    </g>
+
+    <!-- Nav Item 4: Laporan & Analytics -->
+    <g transform="translate(12, 268)">
+      <circle cx="20" cy="20" r="20" fill="transparent"/>
+      <path d="M14 26 L14 21 M18 26 L18 16 M22 26 L22 13 M26 26 L26 18" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Nav Item 5: Pengaturan Toko -->
+    <g transform="translate(12, 324)">
+      <circle cx="20" cy="20" r="20" fill="transparent"/>
+      <circle cx="20" cy="20" r="4" fill="none" stroke="#64748B" stroke-width="1.8"/>
+      <path d="M20 12 L20 14 M20 26 L20 28 M12 20 L14 20 M26 20 L28 20" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bottom User Avatar -->
+    <g transform="translate(16, 674)">
+      <circle cx="16" cy="16" r="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <text x="16" y="21" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="12" fill="#2563EB" text-anchor="middle">AD</text>
+    </g>
+  </g>
+
+  <!-- 2. MAIN HEADER (Title, Filter Chips, Action Pills) -->
+  <g transform="translate(108, 24)">
+    <!-- Title & Subtitle -->
+    <text x="0" y="24" class="font-h1">Live Store Overview</text>
+    <text x="0" y="44" class="font-sub">Every retail transaction and inventory event across the active store network • updating in real time</text>
+
+    <!-- Export Snapshot Pill Button (Top Right) -->
+    <g transform="translate(920, 4)">
+      <rect width="144" height="38" rx="19" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#softCardShadow)"/>
+      <text x="24" y="24" font-family="'Plus Jakarta Sans'" font-weight="600" font-size="12" fill="#334155">Export snapshot</text>
+      <!-- Download icon -->
+      <path d="M120 16 L120 22 M117 19 L120 22 L123 19 M116 24 L124 24" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Filter Chips Bar (Horizontal Pills) -->
+    <g transform="translate(0, 62)">
+      <!-- Active Pill: All Status -->
+      <rect x="0" y="0" width="84" height="28" rx="14" fill="#0F172A"/>
+      <text x="42" y="18" font-family="'Plus Jakarta Sans'" font-weight="600" font-size="11" fill="#FFFFFF" text-anchor="middle">Semua Status</text>
+
+      <!-- Inactive Pill: Stok Kritis -->
+      <rect x="92" y="0" width="90" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="137" y="18" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="11" fill="#64748B" text-anchor="middle">Stok Kritis (3)</text>
+
+      <!-- Inactive Pill: Perlu Restok -->
+      <rect x="190" y="0" width="94" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="237" y="18" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="11" fill="#64748B" text-anchor="middle">Perlu Restok</text>
+
+      <!-- Inactive Pill: High Omset -->
+      <rect x="292" y="0" width="88" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="336" y="18" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="11" fill="#64748B" text-anchor="middle">Best Seller</text>
+
+      <!-- Inactive Pill: Non-Tunai -->
+      <rect x="388" y="0" width="76" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="426" y="18" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="11" fill="#64748B" text-anchor="middle">QRIS/Debit</text>
+
+      <!-- Dropdown Shift Filter (Right aligned) -->
+      <g transform="translate(930, 0)">
+        <rect width="134" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <text x="16" y="18" font-family="'Plus Jakarta Sans'" font-weight="500" font-size="11" fill="#475569">Shift: Pagi (Kasir 1)</text>
+        <path d="M116 12 L120 16 L124 12" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 3. MAIN DUAL-PANEL CONTENT AREA -->
+  <g transform="translate(108, 126)">
+    
+    <!-- LEFT PANEL: MAIN CANVAS (68% - 716px) -->
+    <g transform="translate(0, 0)">
+      <rect width="716" height="630" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#softCardShadow)"/>
+
+      <!-- Canvas Header & Realtime Status Indicator -->
+      <g transform="translate(24, 20)">
+        <text x="0" y="18" class="font-h2">Retail Sales Floor • Real-Time Flow</text>
+        
+        <!-- Status Indicator Dots (Healthy/Degraded/Failing) -->
+        <g transform="translate(480, 4)">
+          <circle cx="6" cy="10" r="4" fill="#10B981"/>
+          <text x="14" y="14" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="500" fill="#475569">Healthy (24)</text>
+
+          <circle cx="96" cy="10" r="4" fill="#F59E0B"/>
+          <text x="104" y="14" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="500" fill="#475569">Menipis (3)</text>
+
+          <circle cx="180" cy="10" r="4" fill="#EF4444"/>
+          <text x="188" y="14" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="500" fill="#475569">Habis (1)</text>
+        </g>
+      </g>
+
+      <!-- 3x KPI Metric Cards Row -->
+      <g transform="translate(24, 60)">
+        <!-- Metric 1: Total Omset -->
+        <rect x="0" y="0" width="212" height="84" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="16" y="26" class="font-label">TOTAL OMSET HARI INI</text>
+        <text x="16" y="56" class="font-metric">Rp 8.450.000</text>
+        <!-- Growth Badge -->
+        <rect x="142" y="12" width="56" height="20" rx="10" fill="#DCFCE7"/>
+        <text x="170" y="26" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="10" fill="#15803D" text-anchor="middle">+12.5%</text>
+
+        <!-- Metric 2: Total Transaksi -->
+        <rect x="228" y="0" width="212" height="84" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="244" y="26" class="font-label">TRANSAKSI SELESAI</text>
+        <text x="244" y="56" class="font-metric">124 Trx</text>
+        <rect x="372" y="12" width="52" height="20" rx="10" fill="#DCFCE7"/>
+        <text x="398" y="26" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="10" fill="#15803D" text-anchor="middle">+5.2%</text>
+
+        <!-- Metric 3: Produk Terjual -->
+        <rect x="456" y="0" width="212" height="84" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="472" y="26" class="font-label">PRODUK TERJUAL</text>
+        <text x="472" y="56" class="font-metric">312 Pcs</text>
+        <rect x="600" y="12" width="52" height="20" rx="10" fill="#DCFCE7"/>
+        <text x="626" y="26" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="10" fill="#15803D" text-anchor="middle">+8.1%</text>
+      </g>
+
+      <!-- 7-Day Sales Trend Line Chart Card -->
+      <g transform="translate(24, 160)">
+        <rect width="668" height="200" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="16" y="24" class="font-h2" font-size="13">Tren Penjualan Toko (7 Hari Terakhir)</text>
+        <text x="560" y="24" class="font-sub" font-size="11">● Omset (Juta Rp)</text>
+
+        <!-- Chart Grid Lines -->
+        <line x1="20" y1="60" x2="648" y2="60" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="20" y1="100" x2="648" y2="100" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="20" y1="140" x2="648" y2="140" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- Area Fill Gradient -->
+        <polygon points="40,150 130,120 220,135 310,95 400,110 500,70 600,85 600,165 40,165" fill="url(#chartGrad)"/>
+
+        <!-- Line Path -->
+        <polyline points="40,150 130,120 220,135 310,95 400,110 500,70 600,85" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Chart Data Points -->
+        <circle cx="40" cy="150" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="130" cy="120" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="220" cy="135" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="310" cy="95" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="400" cy="110" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+        <circle cx="500" cy="70" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" filter="url(#pillGlow)"/>
+        <circle cx="600" cy="85" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+
+        <!-- Peak Tooltip Pill -->
+        <rect x="464" y="36" width="72" height="24" rx="12" fill="#0F172A"/>
+        <text x="500" y="52" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle">Rp 9.850K</text>
+
+        <!-- X-Axis Labels -->
+        <text x="40" y="182" class="font-sub" font-size="10" text-anchor="middle">Sen</text>
+        <text x="130" y="182" class="font-sub" font-size="10" text-anchor="middle">Sel</text>
+        <text x="220" y="182" class="font-sub" font-size="10" text-anchor="middle">Rab</text>
+        <text x="310" y="182" class="font-sub" font-size="10" text-anchor="middle">Kam</text>
+        <text x="400" y="182" class="font-sub" font-size="10" text-anchor="middle">Jum</text>
+        <text x="500" y="182" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="10" fill="#2563EB" text-anchor="middle">Sab</text>
+        <text x="600" y="182" class="font-sub" font-size="10" text-anchor="middle">Min</text>
+      </g>
+
+      <!-- Recent Transaction Stream Section -->
+      <g transform="translate(24, 376)">
+        <text x="0" y="18" class="font-h2" font-size="14">Transaksi Kasir Terkini (Live Feed)</text>
+        <text x="668" y="18" font-family="'Plus Jakarta Sans'" font-weight="600" font-size="12" fill="#2563EB" text-anchor="end">Lihat Semua Riwayat &gt;</text>
+
+        <!-- Table Container -->
+        <g transform="translate(0, 30)">
+          <!-- Row 1 -->
+          <rect width="668" height="42" rx="8" fill="#F8FAFC"/>
+          <text x="16" y="26" class="font-body" font-weight="700" fill="#0F172A">INV-2026-0901</text>
+          <text x="140" y="26" class="font-body">Kasir 1 (Budi)</text>
+          <text x="270" y="26" class="font-sub">3 item • Kopi Gayo, Roti</text>
+          <text x="450" y="26" class="font-body" font-weight="700">Rp 64.000</text>
+          <rect x="540" y="10" width="56" height="22" rx="11" fill="#DCFCE7"/>
+          <text x="568" y="25" class="font-badge" fill="#15803D" text-anchor="middle">TUNAI</text>
+          <text x="625" y="26" class="font-sub" font-size="11">2 mnt lalu</text>
+
+          <!-- Row 2 -->
+          <g transform="translate(0, 48)">
+            <rect width="668" height="42" rx="8" fill="#FFFFFF"/>
+            <text x="16" y="26" class="font-body" font-weight="700" fill="#0F172A">INV-2026-0900</text>
+            <text x="140" y="26" class="font-body">Kasir 1 (Budi)</text>
+            <text x="270" y="26" class="font-sub">5 item • Susu UHT, Snack</text>
+            <text x="450" y="26" class="font-body" font-weight="700">Rp 128.000</text>
+            <rect x="540" y="10" width="56" height="22" rx="11" fill="#EFF6FF"/>
+            <text x="568" y="25" class="font-badge" fill="#1D4ED8" text-anchor="middle">QRIS</text>
+            <text x="625" y="26" class="font-sub" font-size="11">7 mnt lalu</text>
+          </g>
+
+          <!-- Row 3 -->
+          <g transform="translate(0, 96)">
+            <rect width="668" height="42" rx="8" fill="#F8FAFC"/>
+            <text x="16" y="26" class="font-body" font-weight="700" fill="#0F172A">INV-2026-0899</text>
+            <text x="140" y="26" class="font-body">Kasir 2 (Siti)</text>
+            <text x="270" y="26" class="font-sub">1 item • Minyak Goreng 2L</text>
+            <text x="450" y="26" class="font-body" font-weight="700">Rp 38.000</text>
+            <rect x="540" y="10" width="56" height="22" rx="11" fill="#DCFCE7"/>
+            <text x="568" y="25" class="font-badge" fill="#15803D" text-anchor="middle">TUNAI</text>
+            <text x="625" y="26" class="font-sub" font-size="11">12 mnt lalu</text>
+          </g>
+
+          <!-- Row 4 -->
+          <g transform="translate(0, 144)">
+            <rect width="668" height="42" rx="8" fill="#FFFFFF"/>
+            <text x="16" y="26" class="font-body" font-weight="700" fill="#0F172A">INV-2026-0898</text>
+            <text x="140" y="26" class="font-body">Kasir 1 (Budi)</text>
+            <text x="270" y="26" class="font-sub">4 item • Teh Botol, Wafer</text>
+            <text x="450" y="26" class="font-body" font-weight="700">Rp 45.000</text>
+            <rect x="540" y="10" width="56" height="22" rx="11" fill="#F3E8FF"/>
+            <text x="568" y="25" class="font-badge" fill="#7E22CE" text-anchor="middle">DEBIT</text>
+            <text x="625" y="26" class="font-sub" font-size="11">19 mnt lalu</text>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- RIGHT PANEL: CONTEXTUAL OPERATOR INSPECTOR (32% - 332px) -->
+    <g transform="translate(734, 0)">
+      <rect width="332" height="630" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" filter="url(#softCardShadow)"/>
+
+      <g transform="translate(20, 20)">
+        <text x="0" y="16" class="font-label">SELECTED OPERATOR / SHIFT</text>
+
+        <!-- Cashier Card Profile Header -->
+        <g transform="translate(0, 28)">
+          <rect width="292" height="64" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+          
+          <!-- Avatar Icon -->
+          <circle cx="32" cy="32" r="18" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="32" y="37" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="13" fill="#2563EB" text-anchor="middle">BS</text>
+
+          <text x="60" y="28" class="font-h2" font-size="14">Budi Santoso</text>
+          <text x="60" y="46" class="font-sub" font-size="11">Kasir Utama • POS Terminal 01</text>
+
+          <!-- Status Pill: Active -->
+          <rect x="220" y="18" width="60" height="22" rx="11" fill="#DCFCE7"/>
+          <circle cx="230" cy="29" r="3" fill="#10B981"/>
+          <text x="250" y="33" class="font-badge" fill="#15803D">Aktif</text>
+        </g>
+
+        <!-- 2x3 Metric Inspector Matrix (Dribbble OrchestrateIQ layout) -->
+        <g transform="translate(0, 110)">
+          <!-- Row 1 -->
+          <g transform="translate(0, 0)">
+            <rect width="92" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="12" y="20" class="font-label" font-size="9">TRX SELESAI</text>
+            <text x="12" y="46" class="font-metric" font-size="17">8,142</text>
+          </g>
+          <g transform="translate(100, 0)">
+            <rect width="92" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="12" y="20" class="font-label" font-size="9">SUCCESS RATE</text>
+            <text x="12" y="46" class="font-metric" font-size="17" fill="#10B981">99.4%</text>
+          </g>
+          <g transform="translate(200, 0)">
+            <rect width="92" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="12" y="20" class="font-label" font-size="9">AVG CHECKOUT</text>
+            <text x="12" y="46" class="font-metric" font-size="17">1.8m</text>
+          </g>
+
+          <!-- Row 2 -->
+          <g transform="translate(0, 72)">
+            <rect width="92" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="12" y="20" class="font-label" font-size="9">OMSET SHIFT</text>
+            <text x="12" y="46" class="font-metric" font-size="16" fill="#2563EB">Rp 4.2M</text>
+          </g>
+          <g transform="translate(100, 72)">
+            <rect width="92" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="12" y="20" class="font-label" font-size="9">KAS TUNAI</text>
+            <text x="12" y="46" class="font-metric" font-size="16">Rp 2.8M</text>
+          </g>
+          <g transform="translate(200, 72)">
+            <rect width="92" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="12" y="20" class="font-label" font-size="9">NON-TUNAI</text>
+            <text x="12" y="46" class="font-metric" font-size="16">Rp 1.4M</text>
+          </g>
+        </g>
+
+        <!-- Operational Verification Checklist -->
+        <g transform="translate(0, 268)">
+          <text x="0" y="16" class="font-label">PEMERIKSAAN KESIAPAN SISTEM</text>
+
+          <g transform="translate(0, 26)">
+            <!-- Item 1 -->
+            <rect width="292" height="34" rx="8" fill="#F8FAFC"/>
+            <text x="14" y="22" class="font-body">Browser LocalStorage Ready</text>
+            <text x="270" y="22" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="14" fill="#10B981" text-anchor="end">✓</text>
+          </g>
+
+          <g transform="translate(0, 66)">
+            <!-- Item 2 -->
+            <rect width="292" height="34" rx="8" fill="#F8FAFC"/>
+            <text x="14" y="22" class="font-body">Sinkronisasi Stok Realtime</text>
+            <text x="270" y="22" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="14" fill="#10B981" text-anchor="end">✓</text>
+          </g>
+
+          <g transform="translate(0, 106)">
+            <!-- Item 3 -->
+            <rect width="292" height="34" rx="8" fill="#F8FAFC"/>
+            <text x="14" y="22" class="font-body">Printer Termal Kasir Terhubung</text>
+            <text x="270" y="22" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="14" fill="#10B981" text-anchor="end">✓</text>
+          </g>
+
+          <g transform="translate(0, 146)">
+            <!-- Item 4 -->
+            <rect width="292" height="34" rx="8" fill="#F8FAFC"/>
+            <text x="14" y="22" class="font-body">Peringatan 3 Item Stok Kritis</text>
+            <text x="270" y="22" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="14" fill="#F59E0B" text-anchor="end">!</text>
+          </g>
+        </g>
+
+        <!-- CTA Action Button -->
+        <g transform="translate(0, 480)">
+          <rect width="292" height="46" rx="23" fill="url(#primaryBtnGrad)" filter="url(#pillGlow)"/>
+          <text x="146" y="28" font-family="'Plus Jakarta Sans'" font-weight="700" font-size="13" fill="#FFFFFF" text-anchor="middle">Buka Terminal Kasir (POS) &gt;</text>
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>
