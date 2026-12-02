@@ -10,6 +10,7 @@ desktop.ini
 # Environment & Local Configs
 .env
 .env.*
+config/env.php
 
 # Logs & Temp Files
 *.log

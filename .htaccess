@@ -1,0 +1,29 @@
+DirectoryIndex index.html index.php
+Options -Indexes
+
+# Lindungi folder internal (.git, config, database, docs) dari akses HTTP langsung
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.git|config|database|docs)(/|$) - [F,L]
+</IfModule>
+
+# Lindungi file konfigurasi, skema SQL, dan dokumentasi internal
+<FilesMatch "^(\.env|\.htaccess|\.gitignore|README\.md|PERANCANGAN\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(sql|log|bak)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

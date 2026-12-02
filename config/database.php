@@ -4,12 +4,19 @@
  * Sistem Point of Sales (POS Kasir Toko)
  */
 
-// Konfigurasi Database (Sesuaikan dengan data dari cPanel hosting Anda jika di-hosting)
-$host        = getenv('DB_HOST') ?: "localhost";
-$username    = getenv('DB_USER') ?: "root";
-$password    = getenv('DB_PASS') !== false ? getenv('DB_PASS') : "";
-$primary_db  = getenv('DB_NAME') ?: "db_kasir";
-$fallback_db = "pos_toko";
+// Opsional: Muat konfigurasi lokal/hosting dari config/env.php jika tersedia (tidak di-commit ke Git)
+$envFile = __DIR__ . '/env.php';
+$localEnv = file_exists($envFile) ? (require $envFile) : [];
+if (!is_array($localEnv)) {
+    $localEnv = [];
+}
+
+// Konfigurasi Database (Sesuaikan dengan data dari Hostinger / cPanel atau config/env.php)
+$host        = $localEnv['DB_HOST'] ?? (getenv('DB_HOST') ?: "localhost");
+$username    = $localEnv['DB_USER'] ?? (getenv('DB_USER') ?: "root");
+$password    = $localEnv['DB_PASS'] ?? (getenv('DB_PASS') !== false ? getenv('DB_PASS') : "");
+$primary_db  = $localEnv['DB_NAME'] ?? (getenv('DB_NAME') ?: "db_kasir");
+$fallback_db = $localEnv['DB_FALLBACK'] ?? "pos_toko";
 
 $pdo = null;
 $active_db = null;
